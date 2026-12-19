@@ -22,16 +22,18 @@ header.top{display:flex;justify-content:space-between;align-items:baseline;paddi
 .hero p{color:var(--muted);margin:0 0 18px;max-width:46ch}
 .btn{display:inline-block;background:var(--ink);color:var(--paper);border:0;padding:10px 22px;font:inherit;font-weight:600;cursor:pointer;border-radius:4px}
 .btn:focus-visible,.chip:focus-visible,.card:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.cover{aspect-ratio:4/5;border-radius:4px;background:linear-gradient(170deg,#F2B93B 0%,#E98A3C 28%,#1F6F78 62%,#10222B 100%);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:22px;color:#fff}
+.cover{aspect-ratio:4/5;border-radius:4px;background:linear-gradient(170deg,#F2B93B 0%,#E98A3C 28%,#1F6F78 62%,#10222B 100%);background-size:cover;background-position:center;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:22px;color:#fff}
 .cover::before{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:#FFE9A8;top:14%;left:18%;opacity:.9}
 .cover::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:#10222B;clip-path:polygon(0 60%,18% 25%,34% 55%,55% 10%,78% 50%,100% 30%,100% 100%,0 100%)}
-.cover span{position:relative;z-index:1;font-weight:800;font-size:22px}
+.cover.photo::before,.cover.photo::after{display:none}
+.cover span{position:relative;z-index:1;font-weight:800;font-size:22px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 22px;border-top:1px solid var(--line)}
 .chip{font:inherit;font-size:15px;padding:5px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;padding-bottom:40px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
-.pic{height:130px;display:flex;align-items:center;justify-content:center;font-size:54px}
+.pic{height:160px;display:flex;align-items:center;justify-content:center;font-size:54px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
 .body{padding:14px 16px 16px}
 .body h3{margin:0 0 2px;font-size:20px}
 .where{color:var(--sea);font-size:14px;font-weight:600}
@@ -54,37 +56,54 @@ footer{border-top:3px double var(--ink);padding:20px 0 30px;color:var(--muted);f
 <p>هشت مقصد که ارزش یک بلیت را دارند؛ با بهترین زمان سفر و نکته‌هایی که قبل از رفتن باید بدانید.</p>
 <button class="btn" onclick="document.getElementById('list').scrollIntoView({behavior:'smooth'})">مقصدها را ببین</button>
 </div>
-<div class="cover" role="img" aria-label="تصویر کوه و خورشید در غروب"><span>ماچوپیچو، پرو</span></div>
+<div class="cover" id="cv" role="img" aria-label="عکس ماچوپیچو"><span>ماچوپیچو، پرو</span></div>
 </section>
 
 <div id="list" class="bar" role="group" aria-label="فیلتر قاره"></div>
 <main class="grid" id="grid"></main>
-<footer>سفرنامه · مجله‌ای برای کسانی که چمدانشان همیشه آماده است</footer>
+<footer>سفرنامه · مجله‌ای برای کسانی که چمدانشان همیشه آماده است<br>عکس‌ها از ویکی‌پدیا</footer>
 </div>
 
 <script>
 var D=[
-{n:"ونیز",c:"ایتالیا",k:"اروپا",e:"🛶",g:"#2F7F8C,#9CD3D6",t:"شهری روی بیش از صد جزیره که خیابان‌هایش آب است.",s:"آوریل تا ژوئن و سپتامبر",x:"صبح زود به میدان سن‌مارکو بروید تا شلوغی کمتر باشد."},
-{n:"کیوتو",c:"ژاپن",k:"آسیا",e:"⛩️",g:"#C94F5A,#F4B6B8",t:"پایتخت قدیمی ژاپن با هزار معبد و باغ.",s:"اواخر مارس تا آوریل (شکوفه‌ها) و نوامبر",x:"برای رفت‌وآمد، کارت اتوبوس یک‌روزه بخرید."},
-{n:"ایسلند",c:"حلقه جنوبی",k:"اروپا",e:"🌋",g:"#1B3A57,#7FB3D5",t:"آبشار، آتشفشان و شفق قطبی در یک جزیره.",s:"سپتامبر تا مارس برای شفق، ژوئن تا اوت برای جاده‌ها",x:"هوا در یک روز چند بار عوض می‌شود؛ لباس لایه‌لایه ببرید."},
-{n:"ماچوپیچو",c:"پرو",k:"آمریکا",e:"🏔️",g:"#3C7A4B,#C7DF9A",t:"شهر سنگی اینکاها بالای ابرها.",s:"مه تا اکتبر (فصل خشک)",x:"بلیت ورودی را ماه‌ها زودتر رزرو کنید."},
-{n:"شفشاون",c:"مراکش",k:"آفریقا",e:"🏘️",g:"#2E6FB5,#A9CCF0",t:"شهر آبی‌رنگ در دل کوه‌های ریف.",s:"مارس تا مه و سپتامبر تا نوامبر",x:"کوچه‌های اصلی صبح‌ها خلوت‌ترند و عکس‌ها بهتر می‌شوند."},
-{n:"کاپادوکیا",c:"ترکیه",k:"آسیا",e:"🎈",g:"#C7793A,#F6D8A8",t:"دودکش‌های پری و بالن‌ها در سپیده‌دم.",s:"آوریل تا ژوئن و سپتامبر تا اکتبر",x:"پرواز بالن به باد بستگی دارد؛ دو شب بمانید."},
-{n:"اصفهان",c:"ایران",k:"آسیا",e:"🕌",g:"#1E7C8C,#E7C86A",t:"میدان نقش جهان، پل‌های تاریخی و کاشی‌های فیروزه‌ای.",s:"بهار و پاییز",x:"عصر دور تا دور میدان و کنار زاینده‌رود قدم بزنید."},
-{n:"فیوردلند",c:"نیوزیلند",k:"اقیانوسیه",e:"🌊",g:"#245C4F,#8CCBB9",t:"دره‌های یخچالی و آبراه‌های مه‌آلود در جنوب.",s:"دسامبر تا فوریه (تابستان آنجا)",x:"کروز میلفورد ساوند را برای روز صاف نگه دارید."}
+{n:"ونیز",w:"Venice",c:"ایتالیا",k:"اروپا",e:"🛶",g:"#2F7F8C,#9CD3D6",t:"شهری روی بیش از صد جزیره که خیابان‌هایش آب است.",s:"آوریل تا ژوئن و سپتامبر",x:"صبح زود به میدان سن‌مارکو بروید تا شلوغی کمتر باشد."},
+{n:"کیوتو",w:"Kyoto",c:"ژاپن",k:"آسیا",e:"⛩️",g:"#C94F5A,#F4B6B8",t:"پایتخت قدیمی ژاپن با هزار معبد و باغ.",s:"اواخر مارس تا آوریل (شکوفه‌ها) و نوامبر",x:"برای رفت‌وآمد، کارت اتوبوس یک‌روزه بخرید."},
+{n:"ایسلند",w:"Iceland",c:"حلقه جنوبی",k:"اروپا",e:"🌋",g:"#1B3A57,#7FB3D5",t:"آبشار، آتشفشان و شفق قطبی در یک جزیره.",s:"سپتامبر تا مارس برای شفق، ژوئن تا اوت برای جاده‌ها",x:"هوا در یک روز چند بار عوض می‌شود؛ لباس لایه‌لایه ببرید."},
+{n:"ماچوپیچو",w:"Machu_Picchu",c:"پرو",k:"آمریکا",e:"🏔️",g:"#3C7A4B,#C7DF9A",t:"شهر سنگی اینکاها بالای ابرها.",s:"مه تا اکتبر (فصل خشک)",x:"بلیت ورودی را ماه‌ها زودتر رزرو کنید."},
+{n:"شفشاون",w:"Chefchaouen",c:"مراکش",k:"آفریقا",e:"🏘️",g:"#2E6FB5,#A9CCF0",t:"شهر آبی‌رنگ در دل کوه‌های ریف.",s:"مارس تا مه و سپتامبر تا نوامبر",x:"کوچه‌های اصلی صبح‌ها خلوت‌ترند و عکس‌ها بهتر می‌شوند."},
+{n:"کاپادوکیا",w:"Cappadocia",c:"ترکیه",k:"آسیا",e:"🎈",g:"#C7793A,#F6D8A8",t:"دودکش‌های پری و بالن‌ها در سپیده‌دم.",s:"آوریل تا ژوئن و سپتامبر تا اکتبر",x:"پرواز بالن به باد بستگی دارد؛ دو شب بمانید."},
+{n:"اصفهان",w:"Isfahan",c:"ایران",k:"آسیا",e:"🕌",g:"#1E7C8C,#E7C86A",t:"میدان نقش جهان، پل‌های تاریخی و کاشی‌های فیروزه‌ای.",s:"بهار و پاییز",x:"عصر دور تا دور میدان و کنار زاینده‌رود قدم بزنید."},
+{n:"فیوردلند",w:"Fiordland",c:"نیوزیلند",k:"اقیانوسیه",e:"🌊",g:"#245C4F,#8CCBB9",t:"دره‌های یخچالی و آبراه‌های مه‌آلود در جنوب.",s:"دسامبر تا فوریه (تابستان آنجا)",x:"کروز میلفورد ساوند را برای روز صاف نگه دارید."}
 ];
 var ks=["همه","آسیا","اروپا","آفریقا","آمریکا","اقیانوسیه"],cur="همه";
-var bar=document.getElementById("list"),grid=document.getElementById("grid");
+var bar=document.getElementById("list"),grid=document.getElementById("grid"),cache={};
+function getPhoto(w){
+if(cache[w])return cache[w];
+cache[w]=fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+w).then(function(r){return r.json()}).then(function(j){
+var s=j.thumbnail&&j.thumbnail.source;
+return s?s.replace(/\/\d+px-/,"/800px-"):null}).catch(function(){return null});
+return cache[w]}
 function chips(){bar.innerHTML="";ks.forEach(function(k){var b=document.createElement("button");b.className="chip";b.textContent=k;b.setAttribute("aria-pressed",k===cur);b.onclick=function(){cur=k;chips();cards()};bar.appendChild(b)})}
 function cards(){grid.innerHTML="";D.filter(function(d){return cur==="همه"||d.k===cur}).forEach(function(d){
 var a=document.createElement("article");a.className="card";a.tabIndex=0;a.setAttribute("role","button");
 var g=d.g.split(",");
 a.innerHTML='<div class="pic" style="background:linear-gradient(160deg,'+g[0]+','+g[1]+')">'+d.e+'</div><div class="body"><h3>'+d.n+'</h3><div class="where">'+d.c+'، '+d.k+'</div><p>'+d.t+'</p><div class="more"><b>بهترین زمان:</b> '+d.s+'<br><b>نکته:</b> '+d.x+'</div></div>';
+var pic=a.querySelector(".pic");
+getPhoto(d.w).then(function(src){
+if(!src)return;
+var im=new Image();im.alt=d.n;
+im.onload=function(){pic.innerHTML="";pic.appendChild(im)};
+im.src=src});
 function tg(){a.classList.toggle("open")}
 a.onclick=tg;a.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}};
 grid.appendChild(a)})}
 chips();cards();
+getPhoto("Machu_Picchu").then(function(src){
+if(!src)return;
+var im=new Image();
+im.onload=function(){var cv=document.getElementById("cv");cv.classList.add("photo");cv.style.backgroundImage="linear-gradient(transparent 45%,rgba(0,0,0,.65)),url("+src+")"};
+im.src=src});
 </script>
 </body>
 </html>
-<!-- v2 -->
+<!-- v3 -->
